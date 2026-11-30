@@ -21,6 +21,7 @@ export default function Karten() {
   return <>
     <h1>Karteikarten</h1><p className="muted">{all.mast} von {all.total} Wörtern gemeistert · {all.due} fällig</p>
     <div className="stack"><button className="btn primary big" onClick={() => reviewSession('/karten')}>Fällige Karten üben ({dueList().length})</button></div>
+    <div className="stack"><button className="btn" onClick={() => nav('/mehr/woerterbuch')}>📖 Wörterbuch öffnen</button></div>
     {decks().map((d, i) => { const s = deckStats(d.f); const m = s.total ? s.ids.reduce((a, id) => a + mastery(id), 0) / s.total : 0;
       return <button key={i} className="card action deck" onClick={() => nav('/karten/' + i)}><span className="ico">{d.icon}</span>
         <div><b>{d.name}</b><small>{s.seen}/{s.total} gesehen · {s.mast} gemeistert{s.due ? ' · ' + s.due + ' fällig' : ''}</small><Bar f={m} /></div></button>; })}

@@ -7,6 +7,7 @@ import Heute from './views/Heute';
 import Pfad from './views/Pfad';
 import Karten, { Deck } from './views/Karten';
 import Kanji, { KanjiDetail, Werkstatt } from './views/Kanji';
+import Woerterbuch from './views/Woerterbuch';
 import Mehr, { Backup, Einstellungen, KanaTabelle, Phrasen, Statistik } from './views/Mehr';
 
 const TABS = [
@@ -33,6 +34,7 @@ function Shell() {
         <Route path="/kanji/werkstatt" element={<Werkstatt />} />
         <Route path="/kanji/z/:c" element={<KanjiDetail />} />
         <Route path="/mehr" element={<Mehr />} />
+        <Route path="/mehr/woerterbuch" element={<Woerterbuch />} />
         <Route path="/mehr/statistik" element={<Statistik />} />
         <Route path="/mehr/kana" element={<KanaTabelle />} />
         <Route path="/mehr/phrasen" element={<Phrasen />} />

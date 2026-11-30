@@ -90,8 +90,8 @@ export function startPlacement() {
   const hira = pick(all.filter(i => i.kind === 'kana' && i.script === 'h' && !/c\d/.test(i.group)), 10).map(i => i.id);
   const kata = pick(all.filter(i => i.kind === 'kana' && i.script === 'k' && !/c\d|-x/.test(i.group)), 8).map(i => i.id);
   const words: string[] = [];
-  ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10'].forEach(c => words.push(...pick(all.filter((i): i is WordItem => i.kind === 'word' && i.lesson === c && i.kana.length > 1), 2).map(i => i.id)));
-  const kanji = pick(all.filter(i => i.kind === 'kanji'), 4).map(i => i.id);
+  Array.from({ length: 37 }, (_, i) => 'c' + (i + 1)).forEach(c => words.push(...pick(all.filter((i): i is WordItem => i.kind === 'word' && i.lesson === c && i.kana.length > 1), Number(c.slice(1)) <= 10 ? 2 : 1).map(i => i.id)));
+  const kanji = pick(all.filter(i => i.kind === 'kanji'), 8).map(i => i.id);
   const ids = [...hira, ...kata, ...words, ...kanji];
   const res = { right: [] as string[], wrong: [] as string[] };
   const qs = ids.map(id => itemQ(id, Items[id].kind === 'word' ? 'mc' : 'read'));

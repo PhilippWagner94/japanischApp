@@ -89,10 +89,15 @@ function lev(a: string, b: string) {
 }
 export const sim = (a: string, b: string) => { a = norm(a); b = norm(b); const L = Math.max(a.length, b.length); return L ? 1 - lev(a, b) / L : 1; };
 export const romaOf = (s: string) => {
-  let o = '';
+  let o = '', dbl = false;
   for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === 'っ' || c === 'ッ') { dbl = true; continue; }
     const two = s.substr(i, 2);
-    if (KANA[two]) { o += KANA[two].ro; i++; } else if (KANA[s[i]]) o += KANA[s[i]].ro; else o += s[i];
+    let r: string;
+    if (KANA[two]) { r = KANA[two].ro; i++; } else if (KANA[c]) r = KANA[c].ro; else r = c;
+    if (dbl) { r = (r.startsWith('ch') ? 't' : r[0]) + r; dbl = false; }
+    o += r;
   }
   return o;
 };

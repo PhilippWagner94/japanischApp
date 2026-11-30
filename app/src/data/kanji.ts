@@ -118,6 +118,12 @@ const KANJI_DATA: [string, string, string, string, [string, string, string][], s
   ['知', 'wissen', 'チ', 'し(る)', [['知っています', 'しっています', 'wissen, kennen']], ''],
   ['持', 'halten, haben', 'ジ', 'も(つ)', [['持っています', 'もっています', 'haben, besitzen']], 'Hand (扌) und Tempel (寺): in der Hand halten'],
   ['作', 'machen', 'サク', 'つく(る)', [['作ります', 'つくります', 'machen, herstellen']], ''],
+  ['様', 'Herr/Frau (ehrend)', 'ヨウ', 'さま', [['何名様', 'なんめいさま', 'wie viele Personen'], ['お客様', 'おきゃくさま', 'Kunde, Gast']], ''],
+  ['名', 'Name', 'メイ', 'な', [['名前', 'なまえ', 'Name'], ['お名前', 'おなまえ', 'Ihr Name']], 'Abend (夕) und Mund (口): im Dunkeln ruft man den Namen'],
+  ['方', 'Richtung, Seite', 'ホウ', 'かた', [['方', 'ほう', 'Seite, Variante'], ['あの方', 'あのかた', 'jene Person (höflich)']], ''],
+  ['思', 'denken', 'シ', 'おも(う)', [['思います', 'おもいます', 'denken, glauben']], 'Feld (田) über Herz (心): was im Herzen und Kopf ist'],
+  ['禁', 'verbieten', 'キン', '', [['禁煙', 'きんえん', 'Rauchverbot'], ['立入禁止', 'たちいりきんし', 'Zutritt verboten']], ''],
+  ['止', 'anhalten', 'シ', 'と(まる)', [['禁止', 'きんし', 'Verbot'], ['駐車禁止', 'ちゅうしゃきんし', 'Parkverbot']], 'ein Fuß, der stehen bleibt'],
 ];
 export const KANJI: Record<string, KanjiInfo> = {};
 KANJI_DATA.forEach(k => { KANJI[k[0]] = { c: k[0], de: k[1], on: k[2], kun: k[3], words: k[4], hint: k[5] }; });

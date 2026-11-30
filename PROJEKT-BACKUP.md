@@ -140,3 +140,10 @@ Jede Frage `{title, id?, mode?, render(host, api)}`; `api.result(ok, {id, mode, 
 - 40 Lektionen, 539 Inhaltswörter (+ Kana-Wörter), 38 neue Kanji in `kanji.ts` (insgesamt ~117).
 - Prüfer: `/home/claude/cmp/audit.ts` (vite-node) – findet unbekannte Wörter in Sätzen/Texten/Dialogen und Duplikate.
 - Offen: weitere Kanji-Werkstatt-Familien, längerer Einstufungstest, Keigo-Lektion, Strichreihenfolge, KI-Gespräch (zuletzt).
+
+## Version 2.2
+- Neu: Wörterbuch (`views/Woerterbuch.tsx`, Route `/mehr/woerterbuch`, auch aus „Karten“): Suche nach Deutsch/Kana/Kanji/Romaji, Reiter Wörter/Kanji, Standard nur gelernte Lektionen, Detailansicht mit Beispielsatz und Lernstand.
+- `lessons7.ts`: c35 Keigo-Basics, c36 Vergleiche und Meinung, c37 Erlaubnis/Verbot (Einheit u13). Jetzt 43 Lektionen, 588 Inhaltswörter, ~123 Kanji.
+- Kanji-Werkstatt: 5 neue Familien (kf12–kf16: Regen, Mund, Faden, Tor, Essen).
+- Einstufungstest länger: Wörter aus c1–c37 (c1–c10 je 2, danach je 1), 8 Kanji, ca. 73 Fragen.
+- romaOf behandelt kleines っ/ッ (Verdopplung).

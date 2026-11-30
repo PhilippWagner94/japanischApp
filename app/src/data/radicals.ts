@@ -70,6 +70,21 @@ export const KW_FAMS: KwFamily[] = [
   { id: 'kf11', r: '女', alt: '', name: 'Frau', pic: '👩', story: 'Eine kniende Frau. Kanji mit 女 betreffen Frauen und Familienbeziehungen, aber auch einige Gefühle.',
     members: [['好', 'mögen', 'すき'], ['嫌', 'nicht mögen', 'きらい'], ['妹', 'jüngere Schwester', 'いもうと'], ['姉', 'ältere Schwester', 'あね'], ['妻', 'Ehefrau', 'つま'], ['姓', 'Familienname', 'せい'], ['娘', 'Tochter', 'むすめ'], ['姫', 'Prinzessin', 'ひめ']],
     decoys: ['湯', '話', '持', '銀', '悩', '道', '花'] },
+  { id: 'kf12', r: '雨', alt: '', name: 'Regen, Wetter', pic: '🌧️', story: 'Wolken oben, Tropfen darunter. Kanji mit 雨 oben haben mit Wetter am Himmel zu tun.',
+    members: [['雪', 'Schnee', 'ゆき'], ['雲', 'Wolke', 'くも'], ['雷', 'Donner', 'かみなり'], ['電', 'Elektrizität', 'でん'], ['霧', 'Nebel', 'きり']],
+    decoys: ['湯', '話', '持', '銀', '道', '校'] },
+  { id: 'kf13', r: '口', alt: '', name: 'Mund', pic: '👄', story: 'Ein offener Mund. Kanji mit 口 links gehören zu Sprechen, Essen, Atmen und Rufen.',
+    members: [['呼', 'rufen', 'よぶ'], ['吸', 'einatmen', 'すう'], ['吐', 'ausspucken, erbrechen', 'はく'], ['味', 'Geschmack', 'あじ'], ['吹', 'blasen', 'ふく'], ['唱', 'singen, rezitieren', 'しょう']],
+    decoys: ['湯', '持', '銀', '道', '校', '悩'] },
+  { id: 'kf14', r: '糸', alt: '', name: 'Faden, Stoff', pic: '🧵', story: 'Ein Faden mit Knoten. Kanji mit 糸 haben mit Textilien, Papier und Verbindung zu tun.',
+    members: [['紙', 'Papier', 'かみ'], ['線', 'Linie', 'せん'], ['絵', 'Bild', 'え'], ['紅', 'tiefrot', 'べに'], ['細', 'dünn, fein', 'ほそい'], ['終', 'Ende', 'おわる']],
+    decoys: ['湯', '話', '持', '銀', '道', '花'] },
+  { id: 'kf15', r: '門', alt: '', name: 'Tor', pic: '⛩️', story: 'Zwei Torflügel. Kanji mit 門 außen drumherum haben mit Öffnen, Schließen, Fragen und Hören zu tun.',
+    members: [['間', 'Zwischenraum', 'あいだ'], ['開', 'öffnen', 'あける'], ['閉', 'schließen', 'しめる'], ['聞', 'hören, fragen', 'きく'], ['問', 'Frage', 'とい']],
+    decoys: ['湯', '話', '持', '銀', '悩', '村'] },
+  { id: 'kf16', r: '食', alt: '飠', name: 'Essen', pic: '🍚', story: 'Ein Deckel über einer Schale mit Reis. Kanji mit 食 gehören zu Essen und Trinken.',
+    members: [['飲', 'trinken', 'のむ'], ['飯', 'gekochter Reis, Mahlzeit', 'めし'], ['飴', 'Bonbon', 'あめ'], ['餅', 'Reiskuchen', 'もち'], ['館', 'Gebäude, Halle', 'かん']],
+    decoys: ['湯', '話', '持', '悩', '道', '花'] },
 ];
 export const KWM: Record<string, { c: string; de: string; read: string; fam: string }> = {};
 KW_FAMS.forEach(f => f.members.forEach(m => { KWM[m[0]] = { c: m[0], de: m[1], read: m[2], fam: f.id }; }));
