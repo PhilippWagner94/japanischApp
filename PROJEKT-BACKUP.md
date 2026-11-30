@@ -134,3 +134,9 @@ Jede Frage `{title, id?, mode?, render(host, api)}`; `api.result(ok, {id, mode, 
 - Browser-Bot (Playwright, außerhalb des Repos): alle 28 Lektionen, Stilles Training, Wiederholung, Einstufung, Werkstatt, Abbrechen/Fortsetzen, alle Ansichten, Übernahme eines alten 1.x-Lernstands: ohne Fehler.
 ### Konventionen (neu)
 - Neue Lektion = Eintrag in einer `data/lessonsN.ts` (+ UNITS), `npm test`, Push auf main. Kein ZIP mehr.
+
+## Version 2.1 – Inhaltsausbau (Nov 2026)
+- Neu: `lessons5.ts` (c23–c28, Einheiten u9/u10: Wetter, Tagesablauf, Häufigkeit, Zuhause/Positionen, Körper/Arzt, Farben/Kleidung) und `lessons6.ts` (c29–c34, u11/u12: Supermarkt, Speisekarte, Zug/Flug, Wegbeschreibung, ています, Umgangssprache/ない-Form).
+- 40 Lektionen, 539 Inhaltswörter (+ Kana-Wörter), 38 neue Kanji in `kanji.ts` (insgesamt ~117).
+- Prüfer: `/home/claude/cmp/audit.ts` (vite-node) – findet unbekannte Wörter in Sätzen/Texten/Dialogen und Duplikate.
+- Offen: weitere Kanji-Werkstatt-Familien, längerer Einstufungstest, Keigo-Lektion, Strichreihenfolge, KI-Gespräch (zuletzt).
