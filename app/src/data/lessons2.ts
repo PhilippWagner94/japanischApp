@@ -1,5 +1,5 @@
-'use strict';
-LESSONS.push(
+import type { Lesson, Unit } from './types';
+export const LESSONS_2: Lesson[] = [
   { id: 'c5', type: 'content', title: 'Uhrzeit und Tage', icon: '🕐', deck: 'Zeit',
     words: [
       ['いま', '今', 'jetzt', '⏰'], ['じ', '時', '... Uhr', '🕐'], ['ふん', '分', '... Minuten', '⏱️'], ['はん', '半', 'halb', '🕧'],
@@ -279,14 +279,12 @@ LESSONS.push(
       ],
     },
   },
-);
+];
 
 /* Einheiten: Abfolge der Lektionen */
-UNITS.push(
+export const UNITS_2: Unit[] = [
   { id: 'u1', title: 'Einheit 1: Erste Schritte', desc: 'Hiragana, Begrüßung, Vorstellen', lessons: ['k1', 'c1', 'k2', 'k3', 'c2'] },
   { id: 'u2', title: 'Einheit 2: Katakana und Fragen', desc: 'Katakana, Fragen, Zahlen', lessons: ['k4', 'k5', 'c3', 'k6', 'c4'] },
   { id: 'u3', title: 'Einheit 3: Alltag in Japan', desc: 'Zeit, Essen, Einkaufen', lessons: ['c5', 'c6', 'c7'] },
   { id: 'u4', title: 'Einheit 4: Unterwegs', desc: 'Wege, Verben, Bahn', lessons: ['c8', 'c9', 'c10'] },
-);
-const LESSON_BY_ID = {};
-LESSONS.forEach(l => { LESSON_BY_ID[l.id] = l; });
+];

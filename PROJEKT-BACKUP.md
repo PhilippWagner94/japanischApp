@@ -1,4 +1,6 @@
-# PROJEKT-BACKUP: 日本語 Lern-App (Stand: Version 1.2, 21.11.2026)
+# PROJEKT-BACKUP: 日本語 Lern-App (Stand: Version 2.0, 30.11.2026)
+
+> **Ab Version 2.0 gilt Abschnitt „Version 2.0“ am Ende.** Die Abschnitte 2, 5–7 beschreiben die alte Vanilla-JS-Fassung (1.x); Logik und Datenformat sind gleich geblieben, nur Technik, Dateien und Lektionslänge haben sich geändert.
 
 Zweck: Dieses Dokument reicht, um die App zu verstehen, weiterzubauen oder nachzubauen. Es ist für Claude geschrieben, nicht für den Nutzer.
 
@@ -94,7 +96,7 @@ Jede Frage `{title, id?, mode?, render(host, api)}`; `api.result(ok, {id, mode, 
 - Tests: validate.js, audit2.js (jeweils data-lessons4 ergänzt), bot.js alle 28 Lektionen ohne Fehler.
 
 ## Repository-Zugriff (Stand 2026-11-26)
-- GitHub-Repo: PhilippWagner94/japanischApp (Branch main), per GitHub Pages gehostet. Es ist im Claude-Projekt "Sprachlern App" als Quelle synchronisiert.
+- GitHub-Repo: PhilippWagner94/japanischApp (Branch main), per GitHub Pages gehostet. Es ist im Claude-Projekt "App Entwicklung" (zusammen mit Unterrichtsorganizer) als Quelle synchronisiert.
 - Nach dem Einbinden des Repos per add_repo (access push) in /home/claude/japanischapp klonen (git clone --depth 1). Der Inhalt entspricht dem Projektordner japanisch-app (Version 1.4, 28 Lektionen).
 - Updates: Dateien im Klon ersetzen, committen, mit `git push origin HEAD:main` hochladen. Wird der Push abgelehnt, fehlt die Schreibberechtigung der Claude-GitHub-App; dann ZIP per SendUserFile liefern.
 - Nach jedem Update: sw.js VERSION erhöhen (aktuell jp-app-v5), Nutzer: App online öffnen, komplett schließen, neu starten.
@@ -110,3 +112,25 @@ Jede Frage `{title, id?, mode?, render(host, api)}`; `api.result(ok, {id, mode, 
 - ui-q.js: revealQ (Bild antippen → verwandelt sich in Kanji, Text darunter), multiQ (genau n Optionen wählen, Prüfen-Button).
 - slots.js: kwPicSlots (9 Übungen: Entdecken, Bild→Kanji, Kanji→Bedeutung, Zuordnen, Bedeutung→Kanji, Geschichten, Lesungen, Schnellrunde, Fehler) und kwFamSlots (11 Übungen: Entdecken, Baustein erkennen, Familie kennenlernen, Baustein finden (multi), Kanji→Bedeutung, Bedeutung→Kanji, Zuordnen, Lesungen, Außenseiter, Schnellrunde, Fehler). Bekannte Kanji (Items kj:) fließen in SRS.
 - Test: scratchpad werk.js (alle 14 Einheiten ohne Fehler). SW VERSION jp-app-v7, data-radicals.js in index.html und sw.js.
+
+## Version 2.0 (30.11.2026): React/Vite/TypeScript, kürzere Lektionen
+### Technik und Auslieferung
+- Aufbau wie `PhilippWagner94/Unterrichtsorganizer`: Code in `app/` (React 18, react-router-dom HashRouter, Vite 5, TypeScript strict, vite-plugin-pwa mit `registerType: autoUpdate`, Vitest). Keine weiteren Bibliotheken.
+- Veröffentlichung: `.github/workflows/deploy.yml` (Tests → Build → GitHub Pages) bei jedem Push auf `main`. Pages-Quelle muss „GitHub Actions“ sein. Base-Pfad `/japanischApp/` (vite.config.ts, über `BASE_PATH` änderbar). Kein ZIP und kein Hochladen mehr; keine manuelle SW-VERSION mehr.
+- Speicher unverändert: `localStorage['jp-lern-app-v1']`, Format `S` wie Abschnitt 4. Neu: `S.resume.n` (Zahl der Übungen); Fortsetzen nur, wenn `n` zur aktuellen Lektion passt (alte 19er-Stände werden ignoriert). main.tsx löscht alte Caches `jp-app-*`.
+### Dateien (app/src)
+- `data/`: types.ts (Lesson, Word, Sent, …), kana.ts, kanji.ts, lessons1–4.ts (je `LESSONS_n`, `UNITS_n`), radicals.ts, index.ts (LESSONS, UNITS, LESSON_BY_ID). Inhalte 1:1 aus 1.x übernommen.
+- `core/`: util.ts (shuffle, taker, RT.place/RT.silent), text.ts (P-Parser inkl. `P.parts` für Ruby, romajiToKana, norm, sim, romaOf), store.ts (S, Store, Typen), items.ts (Items, DECKS), srs.ts (review, mastery, dueList, weakList, lessonItems, ERR_LABEL), progress.ts, voice.ts (Voice wie 1.x).
+- `quiz/`: types.ts (`Question = { title, view(api) }`, Api `result/proceed/finish`, Slot, SlotCtx), jp.tsx (Furi, JpS, WordJp, PlayBtn, Audio, Say), questions.tsx (choiceQ, typeQ mit Kana-Pad, orderQ, matchQ, speakQ, infoQ, carouselQ, dialogQ, revealQ, multiQ – Prompts/Optionen sind ReactNodes statt HTML-Strings).
+- `lesson/`: gen.tsx (itemQ, Distraktoren, readWordQ, compoundQ, partQuestions, translateQ, minimalPairQ, kanaCtx), slots.tsx (contentSlots, kanaSlots, silentSlots, kwPicSlots, kwFamSlots).
+- `player/`: Player.tsx (führt `Run` aus: Slots → Fragen, Feedback-Fuß, Recorder `record()` → SRS; Ergebnis-Bildschirm `Done`), runs.tsx (startLesson, startSilent, startSession/reviewSession/weakSession/deckSession, startPlacement, startTestOut, startWerk), ctl.ts (start/end, von App gesetzt).
+- `views/`: Heute, Pfad, Karten (+Deck), Kanji (+Detail, Werkstatt), Mehr (Statistik, Kana-Tabelle, Phrasen, Einstellungen, Backup). Routen: `/`, `/pfad`, `/karten/:i`, `/kanji/z/:c`, `/kanji/werkstatt`, `/mehr/...`.
+### Lektionen: 10 Übungen (Nutzerwunsch: kürzer; vorher 19 Übungen / 63–80 Fragen)
+- Inhalt: 1 Aufwärmen (≤3 fällige/schwache Items, sonst entfällt), 2 Neue Wörter (Karussell, löst `pending`), 3 Grammatik (Info + Check), 4 Zuordnen (5), 5 Wortschatz (4: mc/mcr), 6 Hören (hear, Diktat, Minimalpaar), 7 Lesen und Kanji (Kanji read + Kompositum + Wort lesen; ohne Kanji 2× lesen + bekanntes Kanji), 8 Sätze bauen (Partikel, Satz ordnen, Übersetzen), 9 Lesetext ODER Hörtext (wechselt mit `tries`), 10 Gespräch und Abschluss (Rollenspiel, Nachsprechen Wort/Satz, ≤3 verpasste Items). Ergebnis: ca. 20–27 bewertete Aufgaben.
+- Kana: 1 Aufwärmen, 2 Zeichen kennenlernen, 3 Zuordnen, 4 Zeichen lesen (4), 5 Lesung → Zeichen (2 + Verwechslung), 6 Hören (2 + Diktat), 7 Wörter lesen (3), 8 Schreiben (Romaji, Kana-Pad, Wort bauen), 9 Hören und Sprechen (Minimalpaar, Hörwort, Nachsprechen), 10 Schnellrunde und Fehler (≤4 verpasste, sonst 3 gemischt).
+- Stilles Training: 10 Übungen (Aufwärmen, Zuordnen, Wortschatz, Lesen und Tippen, Zeichen, Kanji, Sätze, Übersetzen, Text oder Gespräch, Fehler). Kanji-Werkstatt unverändert (9 bzw. 11 Übungen).
+### Tests
+- `npm test`: slots.test.ts (jede Lektion 10 Übungen, 18–32 Fragen; Aufwärmen ≤3; Stilles Training; Werkstatt), text.test.ts.
+- Browser-Bot (Playwright, außerhalb des Repos): alle 28 Lektionen, Stilles Training, Wiederholung, Einstufung, Werkstatt, Abbrechen/Fortsetzen, alle Ansichten, Übernahme eines alten 1.x-Lernstands: ohne Fehler.
+### Konventionen (neu)
+- Neue Lektion = Eintrag in einer `data/lessonsN.ts` (+ UNITS), `npm test`, Push auf main. Kein ZIP mehr.

@@ -1,24 +1,16 @@
 # 日本語 Lern-App: Anleitung
 
-## 1. App auf dein Handy bringen (einmalig, kostenlos)
+## 1. App öffnen und installieren
 
-Die App ist eine reine Web-App (keine Installation von Programmen nötig). Sie muss einmal im Internet erreichbar sein, damit du sie auf dem Handy installieren kannst. Danach läuft sie offline. Deine Lerndaten bleiben nur auf deinem Gerät.
+Die App liegt unter **https://philippwagner94.github.io/japanischApp/** und wird bei jeder Änderung automatisch neu gebaut (GitHub Actions, wie beim Unterrichtsorganizer).
 
-**Variante A: Netlify Drop (am einfachsten, ca. 2 Minuten)**
-1. Entpacke die ZIP-Datei auf deinem Computer.
-2. Öffne https://app.netlify.com/drop und ziehe den entpackten Ordner `japanisch-app` ins Fenster.
-3. Du bekommst eine Adresse wie `https://xyz.netlify.app`. Öffne sie auf dem Handy.
+- **Android (Chrome):** Adresse öffnen → Menü (⋮) → „App installieren“. Danach hast du ein eigenes App-Symbol, die App öffnet sich ohne Browserleiste.
+- **iPhone (Safari):** Adresse öffnen → Teilen-Symbol → „Zum Home-Bildschirm“.
 
-**Variante B: GitHub Pages**
-1. Neues Repository bei GitHub anlegen, alle Dateien hochladen.
-2. Settings → Pages → Branch `main` → Folder `/ (root)` → Save.
-3. Adresse: `https://DEINNAME.github.io/REPONAME/`
+Öffne die App danach einmal mit Internet, damit alles zwischengespeichert wird. Danach funktioniert sie auch ohne Netz. Updates kommen automatisch: Beim nächsten Öffnen mit Internet lädt die App die neue Version.
 
-## 2. Auf dem Handy installieren
-- **Android (Chrome):** Menü (⋮) → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.
-- **iPhone (Safari):** Teilen-Symbol → „Zum Home-Bildschirm“.
-
-Öffne die App danach einmal mit Internet, damit alles zwischengespeichert wird. Danach funktioniert sie auch ohne Netz.
+## 2. Lernstand
+Deine Lerndaten bleiben nur auf deinem Gerät. Die Version 2.0 nutzt dasselbe Speicherformat wie vorher, dein Lernstand bleibt also erhalten (gleiche Adresse, gleicher Browser). Auf dem iPhone hat eine Home-Bildschirm-App einen eigenen Speicher: Wer wechselt, exportiert vorher unter Mehr → Backup.
 
 ## 3. Wichtig für Ton und Sprechen
 - **Sprachausgabe:** nutzt die japanische Stimme deines Geräts. Android: Einstellungen → Sprache → Text-to-Speech → Google → japanische Stimme installieren. iPhone: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Japanisch.
@@ -28,10 +20,10 @@ Die App ist eine reine Web-App (keine Installation von Programmen nötig). Sie m
 ## 4. Backup
 Mehr → Backup → „Daten exportieren“. Mit „Importieren“ kannst du die Datei auf einem anderen Gerät laden. Bitte alle ein bis zwei Wochen sichern, denn wenn du die Browserdaten löschst, sind die Lerndaten weg.
 
-## 5. Was drin ist (Version 1)
+## 5. Was drin ist
 - Einstufungstest, Tagesziel, Streak, Punkte (1 Punkt pro bestandener Lektion, Mindestquote einstellbar)
 - 16 Lektionen in 4 Einheiten: Hiragana, Katakana, Begrüßung, Vorstellen, Fragen, Zahlen, Uhrzeit, Essen und Bestellen, Einkaufen, Wege, Verben (ます-Form), Zug und Reisen
-- Jede Lektion: 19 Übungen (Aufwärmen, neue Wörter, Zuordnen, Hören, Diktat, Lesen, Kanji, Partikel, Satzbau, Grammatik, Übersetzen, Nachsprechen, ähnliche Laute, Lesetext, Hörtext, Rollenspiel, Fehler-Wiederholung)
+- Jede Lektion: 10 Übungen mit ca. 25 Aufgaben, etwa 3–5 Minuten (Version 2.0, vorher 19 Übungen mit 60–80 Aufgaben)
 - ca. 140 Wörter, 98 Kana-Übungswörter, 50 Kanji (nach Reise-Nutzen), 50 Beispielsätze
 - Wiederholungssystem mit Mastery-Regel (richtig in mehreren Formen), Fehleranalyse nach Art, „Schwächen üben“
 - Karteikarten nach Themen, Kanji-Übersicht, Kana-Tabelle, Reise-Phrasen mit Notfallsätzen, Statistik, Backup
@@ -55,3 +47,9 @@ Alle Dateien des entpackten Ordners im GitHub-Repo ersetzen (neu: js/data-lesson
 
 ## Update auf 1.4
 Alle Dateien des Ordners im GitHub-Repo ersetzen (neu: js/data-lessons4.js), einmal online öffnen, App komplett schließen und neu starten.
+
+## Version 2.0: Neue Technik und kürzere Lektionen
+- Die App ist jetzt wie der Unterrichtsorganizer gebaut (React, Vite, TypeScript) und wird über GitHub Actions veröffentlicht. Du musst keine Dateien mehr hochladen.
+- Lektionen sind kürzer: 10 statt 19 Übungen. Inhalts-Lektionen: Aufwärmen (max. 3), Neue Wörter, Grammatik, Zuordnen, Wortschatz, Hören (inkl. Diktat und ähnliche Laute), Lesen und Kanji, Sätze bauen (Partikel, Satz ordnen, Übersetzen), Lesetext oder Hörtext (wechselt bei jedem Durchgang), Gespräch und Abschluss (Rollenspiel, Nachsprechen, Fehler wiederholen). Kana-Lektionen entsprechend.
+- Stilles Training: ebenfalls 10 Übungen. Die Kanji-Werkstatt ist unverändert.
+- Lernstand, Einstellungen und Punkte bleiben erhalten. Eine angefangene Lektion aus Version 1.x startet einmalig neu.

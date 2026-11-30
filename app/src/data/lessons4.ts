@@ -1,6 +1,6 @@
-'use strict';
+import type { Lesson, Unit } from './types';
 /* Einheit 7 und 8: Gründe, Zählen, Notfall, Familie, Restaurant, Sehenswürdigkeiten */
-LESSONS.push(
+export const LESSONS_4: Lesson[] = [
   { id: 'c17', type: 'content', title: 'Gründe und Entschuldigungen', icon: '🙇', deck: 'Gründe',
     words: [
       ['から', '', 'weil (nach dem Grund)', '➡️'], ['どうして', '', 'warum', '❓'], ['だいじょうぶ', '', 'in Ordnung, alles gut', '👌'], ['すこし', '', 'ein bisschen', '🤏'],
@@ -295,9 +295,8 @@ LESSONS.push(
       ],
     },
   },
-);
-UNITS.push(
+];
+export const UNITS_4: Unit[] = [
   { id: 'u7', title: 'Einheit 7: Gründe, Zählen, Notfall', desc: 'から, Zählwörter, Gesundheit', lessons: ['c17', 'c18', 'c19'] },
   { id: 'u8', title: 'Einheit 8: Menschen, Restaurant, Sightseeing', desc: 'Familie, Allergien, Sehenswürdigkeiten', lessons: ['c20', 'c21', 'c22'] },
-);
-LESSONS.slice(-6).forEach(l => { LESSON_BY_ID[l.id] = l; });
+];
