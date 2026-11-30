@@ -1,6 +1,6 @@
-'use strict';
+import type { KanjiInfo } from './types';
 /* [Zeichen, Bedeutung, On-Lesung, Kun-Lesung, [[Wort, Lesung, Bedeutung]...], Merkhilfe] */
-const KANJI_DATA = [
+const KANJI_DATA: [string, string, string, string, [string, string, string][], string][] = [
   ['一', 'eins', 'イチ', 'ひと(つ)', [['一人', 'ひとり', 'eine Person'], ['一万円', 'いちまんえん', '10.000 Yen']], 'ein Strich = 1'],
   ['二', 'zwei', 'ニ', 'ふた(つ)', [['二人', 'ふたり', 'zwei Personen'], ['二千円', 'にせんえん', '2.000 Yen']], 'zwei Striche = 2'],
   ['三', 'drei', 'サン', 'み(っつ)', [['三人', 'さんにん', 'drei Personen'], ['三百円', 'さんびゃくえん', '300 Yen']], 'drei Striche = 3'],
@@ -81,5 +81,5 @@ const KANJI_DATA = [
   ['山', 'Berg', 'サン', 'やま', [['山', 'やま', 'Berg'], ['富士山', 'ふじさん', 'Fuji']], 'Form eines Berges mit drei Gipfeln'],
   ['川', 'Fluss', 'セン', 'かわ', [['川', 'かわ', 'Fluss']], 'drei Linien: fließendes Wasser'],
 ];
-const KANJI = {};
+export const KANJI: Record<string, KanjiInfo> = {};
 KANJI_DATA.forEach(k => { KANJI[k[0]] = { c: k[0], de: k[1], on: k[2], kun: k[3], words: k[4], hint: k[5] }; });

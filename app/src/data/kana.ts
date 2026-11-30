@@ -1,13 +1,13 @@
-'use strict';
+import type { KanaChar, KanaGroup, KWord } from './types';
 /* Kana-Tabellen, Verwechslungsgruppen, Wörter zum Kana-Lesen, Minimalpaare */
-function G(script, id, name, chars, romas) {
+function G(script: 'h' | 'k', id: string, name: string, chars: string, romas: string): KanaGroup {
   const c = chars.split(' '), r = romas.split(' ');
   return { id: script + '-' + id, name, script, chars: c.map((ch, i) => ({ ch, ro: r[i], script })) };
 }
-const H2K = s => s.replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
-const K2H = s => s.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+export const H2K = (s: string) => s.replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+export const K2H = (s: string) => s.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
 
-const KANA_DEF = [
+const KANA_DEF: [string, string, string, string][] = [
   ['a', 'あ・い・う・え・お', 'あ い う え お', 'a i u e o'],
   ['k', 'か行', 'か き く け こ', 'ka ki ku ke ko'],
   ['s', 'さ行', 'さ し す せ そ', 'sa shi su se so'],
@@ -27,22 +27,22 @@ const KANA_DEF = [
   ['c2', 'Kombinationen 2', 'ひゃ ひゅ ひょ みゃ みゅ みょ りゃ りゅ りょ', 'hya hyu hyo mya myu myo rya ryu ryo'],
   ['c3', 'Kombinationen 3 (゛゜)', 'ぎゃ ぎゅ ぎょ じゃ じゅ じょ びゃ びゅ びょ ぴゃ ぴゅ ぴょ', 'gya gyu gyo ja ju jo bya byu byo pya pyu pyo'],
 ];
-const HIRA_GROUPS = KANA_DEF.map(d => G('h', d[0], d[1], d[2], d[3]));
-const KATA_GROUPS = KANA_DEF.map(d => G('k', d[0], H2K(d[1]), H2K(d[2]), d[3]));
+export const HIRA_GROUPS = KANA_DEF.map(d => G('h', d[0], d[1], d[2], d[3]));
+export const KATA_GROUPS = KANA_DEF.map(d => G('k', d[0], H2K(d[1]), H2K(d[2]), d[3]));
 KATA_GROUPS.push(G('k', 'x', 'Katakana-Extras (Fremdlaute)', 'シェ チェ ジェ ティ ディ ファ フィ フェ フォ ウィ ウェ ウォ', 'she che je ti di fa fi fe fo wi we wo'));
-const ALL_GROUPS = [...HIRA_GROUPS, ...KATA_GROUPS];
-const KANA = {};
+export const ALL_GROUPS = [...HIRA_GROUPS, ...KATA_GROUPS];
+export const KANA: Record<string, KanaChar> = {};
 ALL_GROUPS.forEach(g => g.chars.forEach(c => { c.group = g.id; KANA[c.ch] = c; }));
 
 /* alternative Romaji-Schreibweisen, die bei Eingaben akzeptiert werden */
-const RO_ALT = {
+export const RO_ALT: Record<string, string[]> = {
   shi: ['si'], chi: ['ti'], tsu: ['tu'], fu: ['hu'], ji: ['zi', 'di'], zu: ['du'], wo: ['o'], n: ['nn', "n'"],
   sha: ['sya'], shu: ['syu'], sho: ['syo'], cha: ['tya', 'cya'], chu: ['tyu', 'cyu'], cho: ['tyo', 'cyo'],
   ja: ['zya', 'jya'], ju: ['zyu', 'jyu'], jo: ['zyo', 'jyo'], she: ['sye'], che: ['tye'], je: ['zye'],
 };
 
 /* optisch ähnliche Zeichen: werden bevorzugt als Falschantworten gewählt */
-const KANA_SIM = [
+export const KANA_SIM: string[][] = [
   ['さ', 'ち', 'き'], ['ぬ', 'め', 'ね'], ['わ', 'れ', 'ね'], ['る', 'ろ'], ['は', 'ほ', 'ま'], ['あ', 'お'],
   ['い', 'り'], ['こ', 'に'], ['ゆ', 'や'], ['ふ', 'ぷ', 'ぶ'], ['て', 'と'], ['す', 'む'], ['う', 'ら'],
   ['シ', 'ツ', 'ン', 'ソ'], ['ク', 'ケ', 'タ'], ['ウ', 'ワ', 'フ'], ['ノ', 'メ', 'ヌ'], ['ミ', 'ニ'],
@@ -50,7 +50,7 @@ const KANA_SIM = [
 ];
 
 /* Wörter nur in Kana: zum Üben von っ, ー, Kombinationen */
-const KWORDS = [
+export const KWORDS: KWord[] = [
   { k: 'がっこう', de: 'Schule' }, { k: 'きって', de: 'Briefmarke' }, { k: 'ざっし', de: 'Zeitschrift' },
   { k: 'おばあさん', de: 'Großmutter' }, { k: 'びょういん', de: 'Krankenhaus' }, { k: 'りょこう', de: 'Reise' },
   { k: 'しゃしん', de: 'Foto' }, { k: 'ちょっと', de: 'ein bisschen' }, { k: 'きょう', de: 'heute' },
@@ -67,7 +67,7 @@ const KWORDS = [
 ];
 
 /* Minimalpaare: [Wort A, Bedeutung A, Wort B, Bedeutung B] */
-const PAIRS = [
+export const PAIRS: [string, string, string, string][] = [
   ['おばさん', 'Tante', 'おばあさん', 'Großmutter'],
   ['おじさん', 'Onkel', 'おじいさん', 'Großvater'],
   ['きて', 'komm', 'きって', 'Briefmarke'],

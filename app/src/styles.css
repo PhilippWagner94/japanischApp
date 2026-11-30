@@ -28,8 +28,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lesson .li{width:44px;height:44px;border-radius:14px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}.lesson>div{flex:1}.lesson small{display:block;color:var(--muted);font-size:13px}
 .lesson.done .li{background:var(--okbg)}.lesson.current{border-color:var(--acc)}.lesson .st{font-weight:700;color:var(--ok);font-size:13px}
 nav#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav#nav button{flex:1;border:0;background:none;padding:8px 0 10px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
-nav#nav button span{font-size:20px}nav#nav button.on{color:var(--pri);font-weight:700}
+nav#nav a{text-decoration:none;flex:1;border:0;background:none;padding:8px 0 10px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav#nav a span{font-size:20px}nav#nav a.on{color:var(--pri);font-weight:700}
 .player{display:flex;flex-direction:column;min-height:calc(100vh - 32px)}
 .ptop{display:flex;align-items:center;gap:12px}.x{border:0;background:none;font-size:22px;padding:6px}.pbar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}.pcount{font-size:13px;color:var(--muted)}
 .ptitle{margin:14px 0 6px;display:flex;flex-direction:column}.ptitle span{font-weight:700;font-size:18px}.ptitle small{color:var(--muted)}

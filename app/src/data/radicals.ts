@@ -1,8 +1,8 @@
-'use strict';
+import type { KwPicGroup, KwFamily } from './types';
 /* Kanji-Werkstatt: Bildkanji (Herkunft) und Bausteine (Radikale mit Kanji-Familien) */
 
 /* Bildkanji: [Zeichen, Emoji, Bedeutung, Geschichte, Lesung] */
-const KW_PICS = [
+export const KW_PICS: KwPicGroup[] = [
   { id: 'kp1', title: 'Natur', icon: '🌳', items: [
     ['日', '☀️', 'Sonne, Tag', 'Die runde Sonne, später eckig geschrieben.', 'ひ・にち'],
     ['月', '🌙', 'Mond, Monat', 'Eine Mondsichel mit einem Strich im Inneren.', 'つき・げつ'],
@@ -36,7 +36,7 @@ const KW_PICS = [
 ];
 
 /* Bausteine: r = Baustein, alt = lange Form, members = [Zeichen, Bedeutung, Lesung], decoys = Zeichen ohne diesen Baustein */
-const KW_FAMS = [
+export const KW_FAMS: KwFamily[] = [
   { id: 'kf1', r: '氵', alt: '水', name: 'Wasser', pic: '💧', story: 'Drei Tropfen sind die Kurzform von 水 (Wasser). Steht der Baustein links in einem Kanji, hat es meist mit Wasser oder Flüssigkeit zu tun.',
     members: [['湯', 'heißes Wasser, Bad', 'ゆ'], ['流', 'fließen', 'ながれる'], ['泣', 'weinen', 'なく'], ['海', 'Meer', 'うみ'], ['池', 'Teich', 'いけ'], ['洗', 'waschen', 'あらう'], ['泳', 'schwimmen', 'およぐ'], ['港', 'Hafen', 'みなと']],
     decoys: ['悩', '葉', '記', '持', '銀', '道'] },
@@ -71,5 +71,5 @@ const KW_FAMS = [
     members: [['好', 'mögen', 'すき'], ['嫌', 'nicht mögen', 'きらい'], ['妹', 'jüngere Schwester', 'いもうと'], ['姉', 'ältere Schwester', 'あね'], ['妻', 'Ehefrau', 'つま'], ['姓', 'Familienname', 'せい'], ['娘', 'Tochter', 'むすめ'], ['姫', 'Prinzessin', 'ひめ']],
     decoys: ['湯', '話', '持', '銀', '悩', '道', '花'] },
 ];
-const KWM = {};
+export const KWM: Record<string, { c: string; de: string; read: string; fam: string }> = {};
 KW_FAMS.forEach(f => f.members.forEach(m => { KWM[m[0]] = { c: m[0], de: m[1], read: m[2], fam: f.id }; }));

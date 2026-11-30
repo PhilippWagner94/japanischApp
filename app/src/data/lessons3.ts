@@ -1,6 +1,6 @@
-'use strict';
+import type { Lesson, Unit } from './types';
 /* Einheit 5 und 6: Beschreiben, Vergangenheit, Datum, Bitten (て-Form), Wünsche, Hotel */
-LESSONS.push(
+export const LESSONS_3: Lesson[] = [
   { id: 'c11', type: 'content', title: 'Adjektive: Beschreiben', icon: '🎨', deck: 'Adjektive',
     words: [
       ['おおきい', '大きい', 'groß', '🐘'], ['ちいさい', '小さい', 'klein', '🐭'], ['あたらしい', '新しい', 'neu', '✨'], ['ふるい', '古い', 'alt (Dinge)', '🏚️'],
@@ -289,9 +289,8 @@ LESSONS.push(
       ],
     },
   },
-);
-UNITS.push(
+];
+export const UNITS_3: Unit[] = [
   { id: 'u5', title: 'Einheit 5: Beschreiben und Erzählen', desc: 'Adjektive, Vergangenheit, Datum', lessons: ['c11', 'c12', 'c13'] },
   { id: 'u6', title: 'Einheit 6: Bitten, Wünsche, Hotel', desc: 'て-Form, Wünsche, Unterkunft', lessons: ['c14', 'c15', 'c16'] },
-);
-LESSONS.slice(-6).forEach(l => { LESSON_BY_ID[l.id] = l; });
+];

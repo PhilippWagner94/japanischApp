@@ -1,11 +1,9 @@
-'use strict';
+import type { Lesson, Unit } from './types';
 /* Lektionen. Wörter: [Kana, Kanji-Schreibung oder '', Deutsch, Emoji]
    Sätze: Tokens mit |, Kanji mit Lesung: 日本人[にほんじん]
    Dialog: o[0] ist immer die richtige Antwort (wird beim Anzeigen gemischt) */
-const LESSONS = [];
-const UNITS = [];
 
-LESSONS.push(
+export const LESSONS_1: Lesson[] = [
   { id: 'k1', type: 'kana', title: 'Hiragana 1', sub: 'あ か さ た な', icon: 'あ',
     groups: ['h-a', 'h-k', 'h-s', 'h-t', 'h-n'],
     tips: [
@@ -260,4 +258,4 @@ LESSONS.push(
       ],
     },
   },
-);
+];
