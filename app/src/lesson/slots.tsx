@@ -64,7 +64,7 @@ function contentSlots(l: ContentLesson): Slots {
   add('Neue Wörter', '🆕', () => {
     lessonItems(l).forEach(id => { if (S.items[id]) delete S.items[id].pending; });
     const cards = wordItems.filter(it => it.lesson === l.id).map(it => ({ say: it.kana, content:
-      <div className="card wcard"><div className="emoji">{it.emoji}</div><WordJp it={it} big /><div className="roma">{romaOf(it.kana)}</div><div className="de">{it.de}</div><PlayBtn text={it.kana} lg /> <PlayBtn text={it.kana} slow /></div> }));
+      <div className="card wcard"><div className="emoji">{it.emoji}</div>{it.kanji && <div className="kana-oben jp">{it.kana}</div>}<WordJp it={it} big noRuby /><div className="roma">{romaOf(it.kana)}</div><div className="de">{it.de}</div><div className="wc-play"><PlayBtn text={it.kana} lg /> <PlayBtn text={it.kana} slow /></div></div> }));
     if (kanjiIds.length) cards.push({ say: '', content: <div className="card"><h3>Neue Kanji in dieser Lektion</h3><div className="kanji-list">{kanjiIds.map(id => {
       const k = Items[id] as KanjiItem;
       return <div className="kj" key={id}><div className="kj-c">{k.c}</div><div><b>{k.de}</b><div className="muted">On: {k.on}{k.kun ? ' · Kun: ' + k.kun : ''}</div>

@@ -1,8 +1,10 @@
+import type { CSSProperties } from 'react';
 import { LESSONS, LESSON_BY_ID, UNITS } from '../data';
 import { S, Store } from '../core/store';
 import { pct } from '../core/util';
 import { isSkipped, nextLesson, totalPoints } from '../core/progress';
 import { startLesson, startTestOut } from '../player/runs';
+import { linienFarbe, unitName } from '../ui/linien';
 
 export default function Pfad() {
   const nl = nextLesson();
@@ -13,19 +15,21 @@ export default function Pfad() {
   };
   return <>
     <h1>Lernpfad</h1>
-    <p className="muted">⭐ {totalPoints()} von {LESSONS.length} Lektionen · jede Lektion = 10 Übungen · ⏩ = Schnelltest zum Überspringen</p>
-    {UNITS.map(u => <div className="unit" key={u.id}><h3>{u.title}</h3><p className="muted small">{u.desc}</p>
-      <div className="lessons">{u.lessons.map(id => {
-        const l = LESSON_BY_ID[id]; const d = S.lessons[id]; const cur = nl && nl.id === id; const sk = isSkipped(id) && !(d && d.done);
-        return <div className="lesson-wrap" key={id}>
-          <button className={'lesson' + (d && d.done ? ' done' : '') + (cur ? ' current' : '') + (sk ? ' skipped' : '')} onClick={() => open(id)}>
-            <span className="li">{l.icon}</span>
-            <div><b>{l.title}</b><small>{l.type === 'kana' ? l.sub : l.words.length + ' Wörter' + (l.kanji ? ' · ' + l.kanji.length + ' Kanji' : '')}</small></div>
-            <span className="st">{d && d.done ? '⭐ ' + pct(d.acc) + '%' : sk ? '⏭ übersprungen' : cur ? '▶' : ''}</span>
+    <p className="muted">{totalPoints()} von {LESSONS.length} Stationen geschafft. Jede Station ist eine Lektion mit 10 Übungen. Mit ⏩ kannst du eine Station per Schnelltest überspringen.</p>
+    {UNITS.map((u, ui) => <section className="linie" key={u.id} style={{ '--lc': linienFarbe(u.id) } as CSSProperties}>
+      <header className="linie-kopf"><span className="linie-nr" aria-label={'Einheit ' + (ui + 1)}>{ui + 1}</span><div><h2>{unitName(u.title)}</h2><p className="muted small">{u.desc}</p></div></header>
+      <ol className="stationen">{u.lessons.map(id => {
+        const l = LESSON_BY_ID[id]; const d = S.lessons[id]; const cur = !!nl && nl.id === id; const sk = isSkipped(id) && !(d && d.done);
+        return <li key={id} className={'station' + (d && d.done ? ' done' : '') + (cur ? ' current' : '') + (sk ? ' skipped' : '')}>
+          <button className="st-knopf" onClick={() => open(id)}>
+            <span className="punkt" aria-hidden="true" />
+            <span className="st-name"><b>{l.icon} {l.title}</b><small>{l.type === 'kana' ? l.sub : l.words.length + ' Wörter' + (l.kanji && l.kanji.length ? ', ' + l.kanji.length + ' Kanji' : '')}</small></span>
+            {cur ? <span className="hier">Du bist hier</span> : d && d.done ? <span className="st-wert">{pct(d.acc)} %</span> : sk ? <span className="st-wert muted">übersprungen</span> : null}
           </button>
-          {!(d && d.done) && <button className="quick" aria-label="Schnelltest" title="Schnelltest: Lektion überspringen" onClick={() => startTestOut(id)}>⏩</button>}
-        </div>;
-      })}</div></div>)}
-    <p className="muted center small">Weitere Einheiten folgen in den nächsten Ausbaustufen.</p>
+          {!(d && d.done) && <button className="quick" aria-label={'Schnelltest für ' + l.title} title="Schnelltest: Station überspringen" onClick={() => startTestOut(id)}>⏩</button>}
+        </li>;
+      })}</ol>
+    </section>)}
+    <p className="muted center small">Weitere Linien folgen in den nächsten Ausbaustufen.</p>
   </>;
 }

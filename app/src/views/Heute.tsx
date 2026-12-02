@@ -4,7 +4,9 @@ import { S } from '../core/store';
 import { dayKey } from '../core/util';
 import { fmtTime, nextLesson, stats, totalPoints, totalSec } from '../core/progress';
 import { reviewSession, startLesson, startPlacement, startSilent, weakSession } from '../player/runs';
-import { Action, Ring } from '../ui/bits';
+import type { CSSProperties } from 'react';
+import { Action, Bar } from '../ui/bits';
+import { ORDER, linienFarbe, unitName, unitNr, unitOf } from '../ui/linien';
 
 export default function Heute() {
   touchDay(); const d = S.days[dayKey()]; const st = stats(); const nl = nextLesson();
@@ -13,14 +15,13 @@ export default function Heute() {
   const resume = S.resume && S.resume.n ? LESSON_BY_ID[S.resume.id] : null;
   const h = new Date().getHours();
   return <>
-    <div className="hello"><div><h1>{h < 11 ? 'おはよう' : h < 18 ? 'こんにちは' : 'こんばんは'}</h1><p className="muted">Heute {mins} von {goal} Minuten · Gesamt {fmtTime(totalSec())}</p></div>
-      <div className="chips-top"><span className="pill">🔥 {S.streak}</span><span className="pill">⭐ {totalPoints()}</span></div></div>
-    <Ring frac={mins / goal} label={`${mins}′`} sub="Tagesziel" />
+    <div className="hello"><div><h1 className="jp">{h < 11 ? 'おはよう' : h < 18 ? 'こんにちは' : 'こんばんは'}</h1><p className="muted">Heute {mins} von {goal} Minuten, insgesamt {fmtTime(totalSec())}</p><Bar f={Math.min(1, mins / goal)} /></div>
+      <div className="chips-top"><span className="pill" title="Tage am Stück">🔥 {S.streak}</span><span className="pill" title="Geschaffte Lektionen">⭐ {totalPoints()}</span></div></div>
+    {nl && <Schild id={nl.id} />}
     <div className="stack">
       {resume && <Action ico="▶️" title="Lektion fortsetzen" sub={`${resume.title} · Übung ${S.resume!.slot + 1}/${S.resume!.n}`} onClick={() => startLesson(resume.id)} />}
       <Action ico="🔁" hot={!!st.due} title="Wiederholen" sub={st.due ? st.due + ' fällig' : 'Nichts fällig, gut gemacht'} onClick={() => reviewSession('/')} />
-      {nl ? <Action ico={nl.icon} title="Nächste Lektion" sub={nl.title} onClick={() => startLesson(nl.id)} />
-        : <div className="card">🎉 Alle Lektionen dieser Version geschafft. Weitere folgen.</div>}
+      {!nl && <div className="card">🎉 Alle Lektionen dieser Version geschafft. Weitere folgen.</div>}
       <Action ico="🔇" title="Stilles Training" sub="10 Übungen ganz ohne Ton und Mikrofon" onClick={startSilent} />
       <Action ico="🎯" title="Schwächen üben" sub={`${weakList().length} Elemente brauchen Aufmerksamkeit`} onClick={() => weakSession('/')} />
       {!S.onboarded && <Action ico="📊" title="Einstufungstest" sub="2 Minuten, damit die App dein Niveau kennt" onClick={startPlacement} />}
@@ -30,4 +31,17 @@ export default function Heute() {
     {weakTypes.length > 0 && <><h3>Häufigste Fehler</h3><div className="card">{weakTypes.map(([k, v]) => <div className="kv" key={k}><span>{ERR_LABEL[k] || k}</span><b>{v}</b></div>)}</div></>}
     <p className="muted center small">Eine Lektion hat 10 Übungen und dauert etwa 3–5 Minuten. Kurze Sitzungen jeden Tag bringen mehr als lange am Wochenende.</p>
   </>;
+}
+
+/** Stationsschild (駅名標): aktuelle Lektion groß, davor und danach die Nachbarstationen im Linienband */
+function Schild({ id }: { id: string }) {
+  const l = LESSON_BY_ID[id]; const u = unitOf(id); const o = ORDER(); const i = o.indexOf(id);
+  const prev = i > 0 ? LESSON_BY_ID[o[i - 1]] : null, next = i < o.length - 1 ? LESSON_BY_ID[o[i + 1]] : null;
+  return <div className="ekimei" style={{ '--lc': u ? linienFarbe(u.id) : 'var(--pri)' } as CSSProperties}>
+    <div className="ek-linie">{u && <><span className="linie-nr klein">{unitNr(u.id)}</span>{unitName(u.title)}</>}</div>
+    <div className="ek-name">{l.icon} {l.title}</div>
+    <div className="ek-sub">{l.type === 'kana' ? l.sub : `${l.words.length} neue Wörter, 10 Übungen`}</div>
+    <div className="ek-band"><span>{prev ? '‹ ' + prev.title : ''}</span><span>{next ? next.title + ' ›' : ''}</span></div>
+    <button className="btn go big" onClick={() => startLesson(id)}>Lektion starten</button>
+  </div>;
 }

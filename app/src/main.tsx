@@ -4,6 +4,9 @@ import App from './App';
 import { Store } from './core/store';
 import { startAutoSync } from './core/cloud';
 import { Voice } from './core/voice';
+import '@fontsource/overpass/latin-400.css';
+import '@fontsource/overpass/latin-700.css';
+import '@fontsource/overpass/latin-800.css';
 import './styles.css';
 
 /* Caches der alten Version (1.x, ohne Build) aufräumen */

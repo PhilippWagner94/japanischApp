@@ -156,3 +156,12 @@ Jede Frage `{title, id?, mode?, render(host, api)}`; `api.result(ok, {id, mode, 
 - `Store.reset()` ändert nur lokal; die Cloud wird nicht geleert.
 - Tests: `core/cloud.test.ts` mit nachgebauter GitHub-API (Erstbackup, neues Gerät, Zusammenführen, Konflikt, Reset).
 - 2.3.1: `startAutoSync()` meldet Auslöser nur einmal an (vorher doppelt bei erneutem Verbinden). „Alles zurücksetzen“ trennt auch die Cloud-Verbindung, damit der alte Stand nicht automatisch zurückkommt.
+
+## Version 2.4 – Bahnhof-Gestaltung
+- Gestaltung wie japanische Bahnhofsbeschilderung: Bahnsteig-Grau (#E8EBED), weiße Schilder mit 1-px-Rand statt Schatten, Ausgangs-Gelb (#FFD100) nur für den Hauptbutton und „Du bist hier“, Leitsystem-Blau (#0067B0) für Auswahl/Links, dunkle Navigationsleiste mit gelber Markierung. Dunkelmodus angepasst.
+- Schrift: Overpass (lokal über `@fontsource/overpass`, im Service Worker gecacht, `woff2` in `globPatterns`), Japanisch über die Gothic-Systemschrift.
+- `ui/linien.ts`: jede Einheit hat eine Linienfarbe (Tokioter U-Bahn) und eine Liniennummer im Ring.
+- Lernpfad als Linienplan (`views/Pfad.tsx`, Klassen `.linie`, `.stationen`, `.station`, `.st-knopf`, `.punkt`, `.hier`).
+- „Heute“: Stationsschild (駅名標) der nächsten Lektion mit Vor-/Nachbarstation im Linienband und gelbem Startbutton; Tagesziel als Balken statt Ring.
+- Neue Wörter als Stationsschild: Kana oben, Wort groß, Romaji, Bedeutung im blauen Band.
+- Testbot: Selektor `.st-knopf` statt `.lesson`; Seite zwischen Szenarien neu laden.

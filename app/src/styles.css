@@ -1,7 +1,7 @@
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--muted:#6b7385;--line:#e4e0d6;--pri:#1f3a5f;--pri2:#2d5a94;--ok:#2e8b57;--okbg:#e4f4ea;--bad:#c0392b;--badbg:#fbe8e5;--acc:#d9482b;--shadow:0 1px 3px rgba(20,30,50,.08),0 4px 14px rgba(20,30,50,.05)}
-@media (prefers-color-scheme:dark){:root{--bg:#12161f;--card:#1b2130;--ink:#e9edf5;--muted:#9aa3b8;--line:#2a3247;--pri:#7fa8e8;--pri2:#5a8ad6;--ok:#58c487;--okbg:#17302a;--bad:#ff7b6b;--badbg:#3a1f1f;--acc:#ff8a6b;--shadow:none}}
+:root{--bg:#E8EBED;--card:#FFFFFF;--ink:#17212B;--muted:#5A6570;--line:#C9D0D5;--pri:#0067B0;--pri2:#0067B0;--ok:#00873C;--okbg:#E2F3E8;--bad:#D7000F;--badbg:#FCE6E7;--acc:#FFD100;--exit:#FFD100;--exit-ink:#17212B;--shadow:none;--r-sign:8px;--r-btn:10px;--lc:#0067B0}
+@media (prefers-color-scheme:dark){:root{--bg:#0F151A;--card:#1B252C;--ink:#F1F4F6;--muted:#9AA6B0;--line:#33414B;--pri:#5AB0F0;--pri2:#5AB0F0;--ok:#4CC27A;--okbg:#15301F;--bad:#FF6B6B;--badbg:#3A1C1E;--acc:#FFD100;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px 16px 96px}
 h1{font-size:26px;margin:8px 0 4px}h2{font-size:22px;margin:8px 0}h3{font-size:18px;margin:20px 0 8px}h4{margin:14px 0 6px;color:var(--muted);font-size:14px;font-weight:600}
 .muted{color:var(--muted)}.small{font-size:13px}.center{text-align:center}
@@ -86,3 +86,82 @@ body.silent .play{display:none!important}
 .rv-hint{font-weight:700;font-size:20px;margin:10px 0}.rv-text{margin-top:8px;text-align:left}.rv-text .card{margin:0}
 .giant{font-size:84px;line-height:1.1}.opts.multi .opt.sel{border-color:var(--pri2);background:var(--okbg)}
 .match .emo{font-size:30px}
+
+
+/* ===== Bahnhof-Gestaltung (v2.4) ===== */
+h1{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.2}h2{font-weight:800;line-height:1.25}h3{font-weight:700}
+.jp,.big-jp,.chip,.preview,.kj-c,.pk{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",sans-serif}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.card,.stat,.row-item,.lesson,.opt,.kcell,.inp,.chip,.rv-box,.pad,.bars{border-radius:var(--r-sign)}
+.card,.stat,.row-item,.pill,.quick,.icon-btn,.bubble.them,.rv-box{box-shadow:none;border:1px solid var(--line)}
+.btn{border-radius:var(--r-btn)}
+.btn.primary{background:var(--pri);border-color:var(--pri);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#08121A}}
+.btn.go{background:var(--exit);border:0;color:var(--exit-ink);font-weight:800;font-size:18px}
+.btn.go:active,.btn.primary:active{transform:translateY(1px)}
+.pill{background:var(--card);border-radius:6px}
+.card.action{border:1px solid var(--line)}
+.card.action .ico{width:44px;height:44px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px}
+.card.action.hot{outline:0;border-left:6px solid var(--exit)}
+.ring .fg{stroke:var(--pri)}
+.mbar{border-radius:2px}.mbar i{border-radius:2px}
+.pbar{border-radius:3px;height:8px}.pbar i{background:var(--ok)}
+.seg{border-radius:var(--r-btn)}.seg button{border-radius:8px}
+.opt{border-width:2px}.opt.sel{border-color:var(--pri)}.inp:focus{border-color:var(--pri)}
+.blank{border-bottom-color:var(--pri);color:var(--pri)}
+.mic{background:var(--bad);border-color:var(--bad)}
+#toast{background:var(--ink);color:var(--bg);border-radius:6px}
+
+/* Navigation: dunkle Schilderleiste, aktiver Eintrag gelb unterstrichen */
+nav#nav{background:#17212B;border-top:0}
+nav#nav a{color:#B7C1C9}nav#nav a.on{color:#fff;box-shadow:inset 0 -4px 0 var(--exit)}
+@media (prefers-color-scheme:dark){nav#nav{background:#070B0E}}
+
+/* Linien-Nummer wie bei der Tokioter U-Bahn: Ring in Linienfarbe */
+.linie-nr{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:6px solid var(--lc);background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:var(--ink)}
+.linie-nr.klein{width:28px;height:28px;border-width:4px;font-size:12px;margin-right:8px}
+
+/* Lernpfad als Linienplan */
+.linie{margin:28px 0 8px}
+.linie-kopf{display:flex;gap:12px;align-items:center;margin-bottom:6px}.linie-kopf h2{font-size:20px;margin:0}.linie-kopf p{margin:2px 0 0}
+.stationen{list-style:none;margin:0;padding:0;position:relative}
+.stationen::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:8px;background:var(--lc);border-radius:4px}
+.station{display:flex;align-items:center;gap:6px;position:relative;padding:4px 0}
+.st-knopf{flex:1;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:8px 8px 8px 8px;border-radius:var(--r-sign);min-height:56px}
+.st-knopf:hover{background:var(--card)}
+.punkt{flex:0 0 auto;width:28px;height:28px;margin-left:0;border-radius:50%;background:var(--card);border:6px solid var(--lc);position:relative;z-index:1}
+.station.done .punkt{background:var(--lc)}
+.station.current .punkt{width:34px;height:34px;margin-left:-3px;border-color:var(--ink);background:var(--exit)}
+.station.skipped .st-name{opacity:.6}
+.st-name{flex:1;min-width:0}.st-name b{display:block;font-weight:700}.st-name small{display:block;color:var(--muted);font-size:13px}
+.station.current .st-name b{font-weight:800}
+.st-wert{font-weight:700;font-size:13px;color:var(--ok)}
+.hier{background:var(--exit);color:var(--exit-ink);font-weight:800;font-size:12px;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.station .quick{width:44px;height:44px;flex:0 0 auto;border-radius:var(--r-btn);background:var(--card);border:1px solid var(--line)}
+
+/* Stationsschild (駅名標) */
+.ekimei{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sign);margin:16px 0;overflow:hidden}
+.ek-linie{display:flex;align-items:center;padding:12px 16px 0;font-size:14px;color:var(--muted);font-weight:700}
+.ek-name{padding:10px 16px 2px;font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.01em;text-align:center}
+.ek-sub{text-align:center;color:var(--muted);font-size:14px;padding-bottom:12px}
+.ek-band{display:flex;justify-content:space-between;gap:12px;background:var(--lc);color:#fff;font-weight:700;font-size:13px;padding:7px 14px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.ek-band span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ek-band span:last-child{text-align:right}
+.ekimei .btn.go{display:block;width:calc(100% - 32px);margin:14px 16px 16px}
+
+/* Neue Wörter als Stationsschild: Kana klein oben, Wort groß, Umschrift, Bedeutung im Band */
+.wcard{padding:16px 0 0;overflow:hidden}
+.wcard .emoji{font-size:52px;line-height:1.1}
+.wcard .kana-oben{font-size:16px;color:var(--muted);margin-top:4px}
+.wcard .jp.big{font-size:44px;font-weight:700;line-height:1.25}
+.wcard .roma{font-size:15px;letter-spacing:.02em;margin:0 0 12px}
+.wcard .de{background:var(--pri);color:#fff;font-size:19px;font-weight:700;padding:9px 16px;margin:0}
+@media (prefers-color-scheme:dark){.wcard .de{color:#08121A}}
+.wcard .wc-play{padding:12px 0 14px}
+
+.kcell.seen{background:#E3EEF8}@media (prefers-color-scheme:dark){.kcell.seen{background:#1C2E3D}}
+.kcell{border-width:1px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hello{gap:12px}.hello>div:first-child{flex:1;min-width:0}.hello p{margin:4px 0 0}.hello .mbar{height:8px;margin-top:8px}.hello .mbar i{background:var(--pri)}
+.chips-top{flex:0 0 auto}.pill{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:6px 10px}
+.station .quick{background:transparent;border:0;opacity:.75;font-size:20px}.station .quick:hover{opacity:1}
+.stack>.card{margin:0}
