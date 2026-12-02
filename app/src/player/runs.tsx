@@ -11,6 +11,10 @@ import { toast } from '../ui/toast';
 import { Done, type Rec } from './Player';
 import { ctl } from './ctl';
 import type { Question } from '../quiz/types';
+import { KNACKPUNKTE, KP_BY_ID, type KpUebung } from '../data/knackpunkte';
+import { choiceQ, infoQ } from '../quiz/questions';
+import { JpS } from '../quiz/jp';
+
 
 const single = (title: string, qs: Question[]) => [{ name: title, icon: '', build: () => qs }];
 
@@ -175,6 +179,37 @@ export function startWerk(id: string) {
       return <Done trophy={passed ? '🔨' : '💪'} title={passed ? 'Geschafft!' : 'Fast geschafft'}
         buttons={[{ label: 'Zur Werkstatt', primary: true, on: () => ctl.end('/kanji/werkstatt') }, { label: 'Nochmal', on: () => startWerk(id) }]}>
         <p className="big">{title}: {rec.ok} von {rec.total} richtig ({pct(acc)} %)</p></Done>;
+    },
+  });
+}
+
+/* ---------- Knackpunkte ---------- */
+
+const kpQ = (u: KpUebung) => choiceQ({
+  title: 'Was passt?', autoplay: false, bigOpt: true,
+  prompt: <>{u.s && <div><JpS s={u.s} big /></div>}<p className={u.s ? 'muted' : 'big'}>{u.de}</p></>,
+  options: u.o.map((t, i) => ({ h: <span className="jp">{t}</span>, ok: i === 0 })),
+  explain: u.warum,
+});
+/** id eines Knackpunkts oder 'mix' für eine gemischte Runde aus allen */
+export function startKp(id: string) {
+  const mix = id === 'mix'; const k = mix ? null : KP_BY_ID[id];
+  const pool = mix ? KNACKPUNKTE.flatMap(x => pick(x.ue, 2)) : k!.ue;
+  const qs = [
+    ...(k ? [infoQ({ title: 'Merke', content: <><h2>{k.icon} {k.title}</h2><p>{k.merke}</p></>, btn: 'Los geht’s' })] : []),
+    ...shuffle(pool).slice(0, 10).map(kpQ),
+  ];
+  const key = 'kp:' + id; const title = mix ? '🧩 Knackpunkte gemischt' : '🧩 ' + k!.title;
+  ctl.start({
+    title, slots: single(title, qs), hideBar: true, ctx: { lessonIds: new Set(), missed: [] },
+    onQuit: () => ctl.end('/mehr/knackpunkte'),
+    finish: rec => {
+      const acc = rec.total ? rec.ok / rec.total : 1; const prev = S.kw[key] || {} as Partial<typeof S.kw[string]>;
+      S.kw[key] = { done: !!prev.done || acc * 100 >= S.settings.minAcc, acc: Math.max(prev.acc || 0, acc), tries: (prev.tries || 0) + 1 }; Store.save();
+      return <Done trophy={acc >= .9 ? '🧩🏆' : acc * 100 >= S.settings.minAcc ? '🧩' : '💪'} title={acc * 100 >= S.settings.minAcc ? 'Sitzt!' : 'Noch nicht ganz'}
+        buttons={[{ label: 'Zu den Knackpunkten', primary: true, on: () => ctl.end(mix ? '/mehr/knackpunkte' : '/mehr/knackpunkte/' + id) }, { label: 'Nochmal üben', on: () => startKp(id) }]}>
+        <p className="big">{rec.ok} von {rec.total} richtig ({pct(acc)} %)</p>
+        {acc * 100 < S.settings.minAcc && !mix && <p className="muted">Lies die Erklärung noch einmal und übe dann erneut.</p>}</Done>;
     },
   });
 }

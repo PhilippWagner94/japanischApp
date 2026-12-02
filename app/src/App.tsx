@@ -8,6 +8,7 @@ import Pfad from './views/Pfad';
 import Karten, { Deck } from './views/Karten';
 import Kanji, { KanjiDetail, Werkstatt } from './views/Kanji';
 import Woerterbuch from './views/Woerterbuch';
+import Knackpunkte, { Knackpunkt } from './views/Knackpunkte';
 import Mehr, { Backup, Einstellungen, KanaTabelle, Phrasen, Statistik } from './views/Mehr';
 
 const TABS = [
@@ -34,6 +35,8 @@ function Shell() {
         <Route path="/kanji/werkstatt" element={<Werkstatt />} />
         <Route path="/kanji/z/:c" element={<KanjiDetail />} />
         <Route path="/mehr" element={<Mehr />} />
+        <Route path="/mehr/knackpunkte" element={<Knackpunkte />} />
+        <Route path="/mehr/knackpunkte/:id" element={<Knackpunkt />} />
         <Route path="/mehr/woerterbuch" element={<Woerterbuch />} />
         <Route path="/mehr/statistik" element={<Statistik />} />
         <Route path="/mehr/kana" element={<KanaTabelle />} />

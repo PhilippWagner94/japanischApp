@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { LESSON_BY_ID } from '../data';
 import { ERR_LABEL, touchDay, weakList } from '../core/srs';
 import { S } from '../core/store';
@@ -9,6 +10,7 @@ import { Action, Bar } from '../ui/bits';
 import { ORDER, linienFarbe, unitName, unitNr, unitOf } from '../ui/linien';
 
 export default function Heute() {
+  const nav = useNavigate();
   touchDay(); const d = S.days[dayKey()]; const st = stats(); const nl = nextLesson();
   const mins = Math.round((d.sec || 0) / 60); const goal = S.settings.dailyGoal;
   const weakTypes = Object.entries(S.errors).sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -23,6 +25,7 @@ export default function Heute() {
       <Action ico="🔁" hot={!!st.due} title="Wiederholen" sub={st.due ? st.due + ' fällig' : 'Nichts fällig, gut gemacht'} onClick={() => reviewSession('/')} />
       {!nl && <div className="card">🎉 Alle Lektionen dieser Version geschafft. Weitere folgen.</div>}
       <Action ico="🔇" title="Stilles Training" sub="10 Übungen ganz ohne Ton und Mikrofon" onClick={startSilent} />
+      <Action ico="🧩" title="Knackpunkte" sub="これ/この, は/が, に/で und mehr: erklärt und geübt" onClick={() => nav('/mehr/knackpunkte')} />
       <Action ico="🎯" title="Schwächen üben" sub={`${weakList().length} Elemente brauchen Aufmerksamkeit`} onClick={() => weakSession('/')} />
       {!S.onboarded && <Action ico="📊" title="Einstufungstest" sub="2 Minuten, damit die App dein Niveau kennt" onClick={startPlacement} />}
     </div>

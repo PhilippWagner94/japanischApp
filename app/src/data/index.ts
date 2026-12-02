@@ -15,3 +15,4 @@ export * from './radicals';
 export const LESSONS: Lesson[] = [...LESSONS_1, ...LESSONS_2, ...LESSONS_3, ...LESSONS_4, ...LESSONS_5, ...LESSONS_6, ...LESSONS_7];
 export const UNITS: Unit[] = [...UNITS_2, ...UNITS_3, ...UNITS_4, ...UNITS_5, ...UNITS_6, ...UNITS_7];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+export * from './knackpunkte';

@@ -165,3 +165,9 @@ Jede Frage `{title, id?, mode?, render(host, api)}`; `api.result(ok, {id, mode, 
 - „Heute“: Stationsschild (駅名標) der nächsten Lektion mit Vor-/Nachbarstation im Linienband und gelbem Startbutton; Tagesziel als Balken statt Ring.
 - Neue Wörter als Stationsschild: Kana oben, Wort groß, Romaji, Bedeutung im blauen Band.
 - Testbot: Selektor `.st-knopf` statt `.lesson`; Seite zwischen Szenarien neu laden.
+
+## Version 2.5 – Knackpunkte
+- Neue Rubrik „Knackpunkte“ (Mehr → Knackpunkte, auch auf „Heute“): häufige Verwechslungen mit Merksatz, Tabelle, Erklärung, Beispielen zum Anhören und Übungsrunde (Merke-Seite + 10 Lückenaufgaben mit Begründung). Gemischte Runde über alle Themen.
+- Themen (`data/knackpunkte.ts`): こ/そ/あ/ど, は oder が, に oder で (und を), あります oder います, Zählen und Sonderlesungen, い- und な-Adjektive, Zeit mit oder ohne に, ね/よ/か.
+- Fortschritt in `S.kw['kp:<id>']` (kein neues Feld, Cloud-Zusammenführen deckt es ab). Start über `startKp(id | 'mix')` in `player/runs.tsx`. Ansichten: `views/Knackpunkte.tsx`.
+- Test `data/knackpunkte.test.ts`: genau eine Lücke, eindeutige Optionen, Begründung, rechteckige Tabellen.

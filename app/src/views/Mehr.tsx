@@ -17,6 +17,7 @@ import { REPO, abonnieren, cloudUebernehmen, getMeta, getStatus, getToken, lokal
 export default function Mehr() {
   const nav = useNavigate();
   return <><h1>Mehr</h1><div className="stack">
+    <Action ico="🧩" title="Knackpunkte" sub="Häufige Verwechslungen erklärt und geübt: これ/この, は/が, に/で …" onClick={() => nav('/mehr/knackpunkte')} />
     <Action ico="📖" title="Wörterbuch" sub="Alle gelernten Wörter und Kanji nachschlagen" onClick={() => nav('/mehr/woerterbuch')} />
     <Action ico="📈" title="Statistik" sub="Fortschritt, Fehler, Verlauf" onClick={() => nav('/mehr/statistik')} />
     <Action ico="あ" title="Kana-Tabelle" sub="Hiragana und Katakana mit Lernstand" onClick={() => nav('/mehr/kana')} />
