@@ -19,6 +19,8 @@ export interface State {
   errors: Record<string, number>; onboarded: boolean; placement: Placement | null;
   kw: Record<string, { done: boolean; acc: number; tries: number }>;
   /** n = Zahl der Übungen der Lektion beim Speichern (ab 2.0), damit alte Stände nicht falsch fortgesetzt werden */
+  /** Zeitpunkt der letzten Änderung (für den Cloud-Abgleich) */
+  savedAt?: number;
   resume?: { id: string; slot: number; total: number; ok: number; n?: number } | null;
 }
 
@@ -42,14 +44,19 @@ export const Store = {
       S.kw = S.kw || {};
     } catch { S = defaults(); }
   },
-  save() { try { if (hasLS()) localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* Speicher voll oder gesperrt */ } },
+  /** wird nach jedem Speichern aufgerufen (Cloud-Abgleich) */
+  onSave: null as null | (() => void),
+  /** speichert ohne den Änderungszeitpunkt zu verändern (nach einem Abgleich) */
+  saveQuiet() { try { if (hasLS()) localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* Speicher voll oder gesperrt */ } },
+  save() { S.savedAt = Math.max(NOW(), (S.savedAt || 0) + 1); Store.saveQuiet(); if (Store.onSave) Store.onSave(); },
   export() { return JSON.stringify(S, null, 1); },
   import(txt: string) {
     const o = JSON.parse(txt);
     if (!o || o.v !== 1 || !o.items) throw new Error('Ungültige Datei');
     S = Object.assign(defaults(), o); Store.save();
   },
-  reset() { S = defaults(); Store.save(); },
+  /** setzt nur lokal zurück; die Cloud-Kopie bleibt unberührt (kein Auto-Upload des leeren Stands) */
+  reset() { S = defaults(); Store.saveQuiet(); },
   /** nur für Tests */
   set(s: State) { S = s; },
 };

@@ -12,6 +12,7 @@ import { startPlacement, weakSession } from '../player/runs';
 import { Say } from '../quiz/jp';
 import { Action, Back, Bar, useRefresh } from '../ui/bits';
 import { toast } from '../ui/toast';
+import { REPO, abonnieren, cloudUebernehmen, getMeta, getStatus, getToken, lokalHochladen, meldeStatus, resetMeta, setToken, startAutoSync, syncJetzt, testeVerbindung } from '../core/cloud';
 
 export default function Mehr() {
   const nav = useNavigate();
@@ -21,7 +22,7 @@ export default function Mehr() {
     <Action ico="あ" title="Kana-Tabelle" sub="Hiragana und Katakana mit Lernstand" onClick={() => nav('/mehr/kana')} />
     <Action ico="🧳" title="Reise-Phrasen" sub="Wichtige Sätze und Notfälle zum Anhören" onClick={() => nav('/mehr/phrasen')} />
     <Action ico="⚙️" title="Einstellungen" sub="Tagesziel, Mastery, Furigana, Sprechtempo" onClick={() => nav('/mehr/einstellungen')} />
-    <Action ico="💾" title="Backup" sub="Lerndaten exportieren und importieren" onClick={() => nav('/mehr/backup')} />
+    <Action ico="💾" title="Backup" sub="Automatische Cloud-Sicherung, Export und Import" onClick={() => nav('/mehr/backup')} />
     <Action ico="📊" title="Einstufungstest" sub="Niveau neu bestimmen" onClick={startPlacement} />
   </div></>;
 }
@@ -120,15 +121,50 @@ export function Einstellungen() {
   </>;
 }
 
+function fmtZeit(t?: number) { return t ? new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'noch nie'; }
+
+function CloudBox() {
+  const [, tick] = useState(0);
+  const [tok, setTok] = useState('');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => abonnieren(() => tick(x => x + 1)), []);
+  const verbunden = !!getToken(); const st = getStatus(); const meta = getMeta();
+  const run = async (fn: () => Promise<unknown>, ok: string, reload = false) => {
+    setBusy(true);
+    try { await fn(); meldeStatus({ art: 'ok', text: ok, zeit: Date.now() }); toast(ok); if (reload) setTimeout(() => location.reload(), 600); }
+    catch (e) { meldeStatus({ art: 'fehler', text: (e as Error).message, zeit: Date.now() }); toast((e as Error).message); }
+    setBusy(false);
+  };
+  const verbinden = () => run(async () => { await testeVerbindung(tok); setToken(tok); setTok(''); startAutoSync(); const e = await syncJetzt(); if (e && (e.art === 'geholt' || e.art === 'zusammengefuehrt')) location.reload(); }, 'Verbunden');
+  if (!verbunden) return <div className="card"><h3>Cloud-Backup</h3>
+    <p>Sichert deinen Lernstand automatisch in deinem privaten GitHub-Repo <b>{REPO.name}</b> (Ordner <code>japanisch</code>). Du musst nichts mehr exportieren, und ein zweites Gerät holt sich den Stand von dort.</p>
+    <p className="muted small">Einmalig einen Token anlegen: GitHub → Settings → Developer settings → Fine-grained tokens. Nur Repository „{REPO.name}“ auswählen, Berechtigung „Contents: Read and write“. Der Token bleibt nur auf diesem Gerät.</p>
+    <div className="stack"><input type="password" autoComplete="off" placeholder="Token einfügen (github_pat_…)" value={tok} onChange={e => setTok(e.target.value)}
+      style={{ padding: 12, borderRadius: 12, border: '1px solid var(--line)', background: 'var(--card)', color: 'var(--ink)', font: 'inherit' }} />
+      <button className="btn primary" disabled={busy || !tok.trim()} onClick={verbinden}>Verbinden und testen</button></div></div>;
+  return <div className="card"><h3>Cloud-Backup ☁️</h3>
+    <div className="kv"><span>Status</span><b>{st.art === 'laeuft' ? 'Gleiche ab …' : st.art === 'fehler' ? '⚠️ Fehler' : '✅ verbunden'}</b></div>
+    <p className="muted small">{st.text}{meta.syncAt ? ` · letzter Abgleich: ${fmtZeit(meta.syncAt)}` : ''}</p>
+    <div className="stack">
+      <button className="btn primary" disabled={busy} onClick={() => run(async () => { const e = await syncJetzt(); if (e && (e.art === 'geholt' || e.art === 'zusammengefuehrt')) setTimeout(() => location.reload(), 600); }, 'Abgleich fertig')}>Jetzt abgleichen</button>
+      <button className="btn" disabled={busy} onClick={() => { if (confirm('Den Stand aus der Cloud laden und den Stand auf diesem Gerät ersetzen?')) run(() => cloudUebernehmen(), 'Cloud-Stand geladen', true); }}>Cloud-Stand laden (ersetzt dieses Gerät)</button>
+      <button className="btn" disabled={busy} onClick={() => { if (confirm('Den Stand dieses Geräts in die Cloud schreiben und den Cloud-Stand ersetzen? (Die alte Fassung bleibt in der GitHub-Historie.)')) run(() => lokalHochladen(), 'Cloud überschrieben'); }}>Dieses Gerät in die Cloud schreiben</button>
+      <button className="btn danger" onClick={() => { if (confirm('Token von diesem Gerät entfernen? Die Cloud-Daten bleiben bestehen.')) { setToken(''); resetMeta(); toast('Getrennt'); tick(x => x + 1); } }}>Verbindung trennen</button>
+    </div>
+    <p className="muted small">Gesichert wird automatisch kurz nach Änderungen, beim Verlassen der App und beim Start. Sind beide Geräte aktiv gewesen, werden die Stände zusammengeführt, ohne dass etwas verloren geht.</p>
+  </div>;
+}
+
 export function Backup() {
   const nav = useNavigate();
   const exp = () => { const b = new Blob([Store.export()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `japanisch-backup-${dayKey()}.json`; a.click(); toast('Backup erstellt'); };
   const imp = (f?: File) => { if (!f) return; const r = new FileReader(); r.onload = () => { try { Store.import(String(r.result)); toast('Importiert'); nav('/'); } catch { toast('Datei ungültig'); } }; r.readAsText(f); };
   return <>
     <Back to="/mehr" /><h1>Backup</h1>
-    <div className="card"><p>Deine Lerndaten liegen nur auf diesem Gerät. Exportiere sie regelmäßig, um nichts zu verlieren, und um zwischen Handy und PC zu wechseln.</p>
-      <div className="stack"><button className="btn primary" onClick={exp}>Daten exportieren</button>
+    <CloudBox />
+    <div className="card"><h3>Datei-Backup (optional)</h3><p className="muted">Wer lieber eine Datei hat: Export und Import wie bisher. Mit dem Cloud-Backup brauchst du das nicht.</p>
+      <div className="stack"><button className="btn" onClick={exp}>Daten exportieren</button>
         <label className="btn center" htmlFor="imp">Daten importieren</label><input type="file" id="imp" accept="application/json" hidden onChange={e => imp(e.target.files?.[0])} />
-        <button className="btn danger" onClick={() => { if (confirm('Wirklich alles löschen?')) { Store.reset(); nav('/'); } }}>Alles zurücksetzen</button></div></div>
+        <button className="btn danger" onClick={() => { if (confirm('Alles auf diesem Gerät löschen? Das Cloud-Backup bleibt erhalten und wird beim nächsten Abgleich wieder geladen.')) { Store.reset(); resetMeta(); nav('/'); } }}>Alles zurücksetzen</button></div></div>
   </>;
 }

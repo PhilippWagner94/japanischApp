@@ -147,3 +147,11 @@ Jede Frage `{title, id?, mode?, render(host, api)}`; `api.result(ok, {id, mode, 
 - Kanji-Werkstatt: 5 neue Familien (kf12–kf16: Regen, Mund, Faden, Tor, Essen).
 - Einstufungstest länger: Wörter aus c1–c37 (c1–c10 je 2, danach je 1), 8 Kanji, ca. 73 Fragen.
 - romaOf behandelt kleines っ/ッ (Verdopplung).
+
+## Version 2.3 – Cloud-Backup
+- `core/cloud.ts`: Abgleich mit dem privaten Repo `PhilippWagner94/Apps_privat`, Datei `japanisch/stand.json` (Format `{app:'japanisch', v:1, savedAt, state}`), gleiches Muster wie Weltreise (`githubSync.ts`).
+- Token (fine-grained, nur `Apps_privat`, Contents Read and write) wird in der App unter Mehr → Backup eingegeben und liegt nur im Browser (`jp-sync-token`, nicht im Lernstand, daher nicht in Exporten). Meta (`jp-sync-meta`): sha der letzten Cloud-Fassung, Zeitpunkt.
+- `State.savedAt` wird bei jedem `Store.save()` gesetzt (streng steigend); `Store.saveQuiet()` speichert ohne diese Änderung. `Store.onSave` löst den Upload nach 20 s aus.
+- Ablauf `abgleichen()`: Cloud lesen → Cloud unverändert und lokal geändert: hochladen · Cloud geändert und lokal unverändert oder leer: Cloud-Stand übernehmen · beides geändert: `mergeStates` (Fortschritt beider Geräte bleibt) und hochladen · Konflikt (409): bis zu 2 Wiederholungen. Start, App verlassen, Internet zurück und „Jetzt abgleichen“ lösen aus.
+- `Store.reset()` ändert nur lokal; die Cloud wird nicht geleert.
+- Tests: `core/cloud.test.ts` mit nachgebauter GitHub-API (Erstbackup, neues Gerät, Zusammenführen, Konflikt, Reset).

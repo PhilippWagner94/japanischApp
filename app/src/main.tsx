@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import { Store } from './core/store';
+import { startAutoSync } from './core/cloud';
 import { Voice } from './core/voice';
 import './styles.css';
 
@@ -11,4 +12,5 @@ registerSW({ immediate: true });
 
 Store.load();
 Voice.init();
+startAutoSync();
 createRoot(document.getElementById('root')!).render(<App />);
