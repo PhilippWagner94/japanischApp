@@ -189,11 +189,16 @@ export async function syncJetzt(): Promise<Ergebnis | null> {
 }
 export const meldeStatus = setStatus;
 
+let gestartet = false;
+/** Startet den automatischen Abgleich. Mehrfaches Aufrufen (z. B. erneutes Verbinden) meldet die Auslöser nur einmal an. */
 export function startAutoSync() {
   if (!getToken()) return;
-  Store.onSave = () => { if (!getToken()) return; clearTimeout(timer); timer = setTimeout(() => { void syncJetzt(); }, 20000); };
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(timer); void syncJetzt(); } });
-  window.addEventListener('online', () => { void syncJetzt(); });
+  if (!gestartet) {
+    gestartet = true;
+    Store.onSave = () => { if (!getToken()) return; clearTimeout(timer); timer = setTimeout(() => { void syncJetzt(); }, 20000); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(timer); void syncJetzt(); } });
+    window.addEventListener('online', () => { void syncJetzt(); });
+  }
   void syncJetzt().then(e => { if (e && (e.art === 'geholt' || e.art === 'zusammengefuehrt')) location.reload(); });
 }
 export { KEY };

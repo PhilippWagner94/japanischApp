@@ -155,3 +155,4 @@ Jede Frage `{title, id?, mode?, render(host, api)}`; `api.result(ok, {id, mode, 
 - Ablauf `abgleichen()`: Cloud lesen → Cloud unverändert und lokal geändert: hochladen · Cloud geändert und lokal unverändert oder leer: Cloud-Stand übernehmen · beides geändert: `mergeStates` (Fortschritt beider Geräte bleibt) und hochladen · Konflikt (409): bis zu 2 Wiederholungen. Start, App verlassen, Internet zurück und „Jetzt abgleichen“ lösen aus.
 - `Store.reset()` ändert nur lokal; die Cloud wird nicht geleert.
 - Tests: `core/cloud.test.ts` mit nachgebauter GitHub-API (Erstbackup, neues Gerät, Zusammenführen, Konflikt, Reset).
+- 2.3.1: `startAutoSync()` meldet Auslöser nur einmal an (vorher doppelt bei erneutem Verbinden). „Alles zurücksetzen“ trennt auch die Cloud-Verbindung, damit der alte Stand nicht automatisch zurückkommt.

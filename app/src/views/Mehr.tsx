@@ -135,7 +135,7 @@ function CloudBox() {
     catch (e) { meldeStatus({ art: 'fehler', text: (e as Error).message, zeit: Date.now() }); toast((e as Error).message); }
     setBusy(false);
   };
-  const verbinden = () => run(async () => { await testeVerbindung(tok); setToken(tok); setTok(''); startAutoSync(); const e = await syncJetzt(); if (e && (e.art === 'geholt' || e.art === 'zusammengefuehrt')) location.reload(); }, 'Verbunden');
+  const verbinden = () => run(async () => { await testeVerbindung(tok); setToken(tok); setTok(''); startAutoSync(); }, 'Verbunden');
   if (!verbunden) return <div className="card"><h3>Cloud-Backup</h3>
     <p>Sichert deinen Lernstand automatisch in deinem privaten GitHub-Repo <b>{REPO.name}</b> (Ordner <code>japanisch</code>). Du musst nichts mehr exportieren, und ein zweites Gerät holt sich den Stand von dort.</p>
     <p className="muted small">Einmalig einen Token anlegen: GitHub → Settings → Developer settings → Fine-grained tokens. Nur Repository „{REPO.name}“ auswählen, Berechtigung „Contents: Read and write“. Der Token bleibt nur auf diesem Gerät.</p>
@@ -165,6 +165,6 @@ export function Backup() {
     <div className="card"><h3>Datei-Backup (optional)</h3><p className="muted">Wer lieber eine Datei hat: Export und Import wie bisher. Mit dem Cloud-Backup brauchst du das nicht.</p>
       <div className="stack"><button className="btn" onClick={exp}>Daten exportieren</button>
         <label className="btn center" htmlFor="imp">Daten importieren</label><input type="file" id="imp" accept="application/json" hidden onChange={e => imp(e.target.files?.[0])} />
-        <button className="btn danger" onClick={() => { if (confirm('Alles auf diesem Gerät löschen? Das Cloud-Backup bleibt erhalten und wird beim nächsten Abgleich wieder geladen.')) { Store.reset(); resetMeta(); nav('/'); } }}>Alles zurücksetzen</button></div></div>
+        <button className="btn danger" onClick={() => { if (confirm('Alles auf diesem Gerät löschen? Die Cloud-Verbindung wird dabei getrennt, damit der alte Stand nicht automatisch zurückkommt. Das Cloud-Backup selbst bleibt erhalten und kann nach erneutem Verbinden wieder geladen werden.')) { Store.reset(); setToken(''); resetMeta(); nav('/'); } }}>Alles zurücksetzen</button></div></div>
   </>;
 }
